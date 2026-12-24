@@ -1,0 +1,35 @@
+{
+  "name": "penalty-arena",
+  "version": "1.0.0",
+  "description": "A penalty shootout game for people who write code: play against bots, write your own in JavaScript, run tournaments. No build step, no dependencies.",
+  "private": true,
+  "license": "MIT",
+  "author": "Merve Karakuş",
+  "homepage": "https://mervekarakus00.github.io/penalty-arena/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mervekarakus00/penalty-arena.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mervekarakus00/penalty-arena/issues"
+  },
+  "keywords": [
+    "game",
+    "javascript",
+    "football",
+    "game-theory",
+    "bot-arena",
+    "nash-equilibrium",
+    "web-worker",
+    "open-source"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "arena": "node tools/arena.js",
+    "verify": "python3 tools/verify_solver.py",
+    "serve": "python3 -m http.server 8000"
+  }
+}

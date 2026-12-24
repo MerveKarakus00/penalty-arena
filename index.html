@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The page can never open a network connection (connect-src 'none'), and the only workers it may start are the
+     blob: workers that run your bots. See SECURITY.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; worker-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Penalty Arena: a penalty shootout game for people who write code. Play against bots, or write your own bot in JavaScript and watch it take on the others.">
+<meta property="og:title" content="Penalty Arena">
+<meta property="og:description" content="A penalty shootout game where you can write the bots. Play, watch, code, share.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mervekarakus00.github.io/penalty-arena/">
+<meta property="og:image" content="https://mervekarakus00.github.io/penalty-arena/docs/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Penalty Arena</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f4f6ff' stroke='%230b1020' stroke-width='6'/%3E%3Cpath d='M50 30l17 12-6 20H39l-6-20z' fill='%230b1020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to the content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ball" aria-hidden="true"></span>
+    <span class="brand-name">Penalty Arena</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections" data-i18n-aria="nav.aria">
+    <button type="button" role="tab" id="tab-play" aria-controls="view-play" aria-selected="true" data-view="play" data-i18n="nav.play">Play</button>
+    <button type="button" role="tab" id="tab-arena" aria-controls="view-arena" aria-selected="false" tabindex="-1" data-view="arena" data-i18n="nav.arena">Arena</button>
+    <button type="button" role="tab" id="tab-lab" aria-controls="view-lab" aria-selected="false" tabindex="-1" data-view="lab" data-i18n="nav.lab">Bot Lab</button>
+    <button type="button" role="tab" id="tab-about" aria-controls="view-about" aria-selected="false" tabindex="-1" data-view="about" data-i18n="nav.about">About</button>
+  </nav>
+  <div class="tools">
+    <div id="langs" class="langs" role="group" aria-label="Language" data-i18n-aria="lang.aria"></div>
+    <button type="button" id="btn-mute" class="icon-btn" aria-pressed="false" aria-label="Sound on">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <path class="spk" d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+        <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="cross" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a class="gh-link" href="https://github.com/mervekarakus00/penalty-arena" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><p class="panel">Penalty Arena needs JavaScript. It is a game written in JavaScript, and the bots are JavaScript too.</p></noscript>
+  <p class="panel boot-stuck" role="alert">If this message stays on the screen, your browser did not start the game&rsquo;s scripts. Try another browser, or open the hosted version at mervekarakus00.github.io/penalty-arena. / Bu mesaj ekranda kal&#305;yorsa taray&#305;c&#305;n oyunun betiklerini ba&#351;latmad&#305;; ba&#351;ka bir taray&#305;c&#305; dene ya da mervekarakus00.github.io/penalty-arena adresini a&#231;.</p>
+  <section id="view-play" class="view" role="tabpanel" aria-labelledby="tab-play"></section>
+  <section id="view-arena" class="view" role="tabpanel" aria-labelledby="tab-arena" hidden></section>
+  <section id="view-lab" class="view" role="tabpanel" aria-labelledby="tab-lab" hidden></section>
+  <section id="view-about" class="view" role="tabpanel" aria-labelledby="tab-about" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p>
+    <span data-i18n="footer.by">Made by</span>
+    <a href="https://github.com/mervekarakus00" target="_blank" rel="noopener noreferrer">Merve Karaku&#351;</a>
+    &middot; <a href="https://github.com/mervekarakus00/penalty-arena" target="_blank" rel="noopener noreferrer">GitHub</a>
+    &middot; <span data-i18n="footer.license">MIT licence</span>
+  </p>
+  <p class="small" data-i18n="footer.note">Built with AI assistance. The numbers in the game are invented for fun, they are not real football statistics.</p>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/rulesets.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/lang-en.js"></script>
+<script src="js/lang-tr.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sandbox.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/templates.js"></script>
+<script src="bots/manifest.js"></script>
+<script src="community/manifest.js"></script>
+<script src="js/ui-play.js"></script>
+<script src="js/ui-arena.js"></script>
+<script src="js/ui-lab.js"></script>
+<script src="js/ui-about.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
